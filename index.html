@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO: change title, description and URL -->
+  <title>Sherzodbek (@Ruslonov) – Full-Stack dasturchi va kreativ texnolog</title>
+  <meta name="description" content="Sherzodbek (@Ruslonov) – Full-Stack dasturchi va kreativ texnolog. Barcha havolalarim: Instagram, Telegram, YouTube, GitHub, portfolio, rezyume va aloqa." />
+  <meta name="theme-color" content="#5B21B6" />
+  <meta property="og:title" content="Sherzodbek (@Ruslonov)" />
+  <meta property="og:description" content="Full-Stack dasturchi va kreativ texnolog. Barcha havolalarim bir joyda." />
+  <meta property="og:type" content="profile" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%235B21B6'/><text x='50' y='67' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>S</text></svg>" />
+
+  <!-- Fonts (CDN). Icons are inline SVG – see ICONS in the script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       COLORS – change the palette here (one place)
+       ============================================================ */
+    :root {
+      --white: #FFFFFF;
+      --purple: #5B21B6;        /* Deep Purple */
+      --purple-dark: #3B0764;   /* Dark Purple */
+      --purple-light: #F3E8FF;  /* Light Purple */
+      --text: #18181B;
+      --muted: #52525B;
+      --bg: #FFFFFF;
+      --card: rgba(255, 255, 255, .62);
+      --card-border: rgba(91, 33, 182, .14);
+      --shadow: 0 8px 30px rgba(59, 7, 100, .08);
+      --glow: rgba(91, 33, 182, .28);
+      --grid: rgba(91, 33, 182, .05);
+    }
+    html.dark {
+      --bg: #12081F;
+      --card: rgba(255, 255, 255, .06);
+      --card-border: rgba(243, 232, 255, .14);
+      --text: #F5F3FF;
+      --muted: #C4B5FD;
+      --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+      --glow: rgba(167, 139, 250, .35);
+      --grid: rgba(243, 232, 255, .05);
+      --purple-light: rgba(167, 139, 250, .16);
+      --purple: #8B5CF6;
+    }
+
+    body { background: var(--bg); color: var(--text); transition: background .4s, color .4s; overflow-x: hidden; }
+
+    /* Background: grid + blobs + particles */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+              mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+    }
+    .blob { position: fixed; z-index: -2; border-radius: 9999px; filter: blur(70px); opacity: .55; pointer-events: none; animation: float 14s ease-in-out infinite; }
+    .blob-1 { width: 340px; height: 340px; top: -90px; left: -90px; background: var(--purple-light); }
+    .blob-2 { width: 300px; height: 300px; bottom: -80px; right: -80px; background: var(--purple); opacity: .22; animation-delay: -5s; }
+    .blob-3 { width: 220px; height: 220px; top: 48%; left: 62%; background: var(--purple-light); animation-delay: -9s; }
+    #particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .particle { position: absolute; width: 6px; height: 6px; border-radius: 9999px; background: var(--purple); opacity: .16; animation: rise linear infinite; }
+
+    @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(24px,-30px); } }
+    @keyframes rise { from { transform: translateY(0); } to { transform: translateY(-110vh); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+    @keyframes glowPulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: .9; transform: scale(1.12); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes ping { 75%,100% { transform: scale(2.2); opacity: 0; } }
+
+    /* Page load */
+    .page { animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) both; }
+    .avatar-wrap { animation: popIn .9s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .hero-text > * { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-text > *:nth-child(1) { animation-delay: .3s; }
+    .hero-text > *:nth-child(2) { animation-delay: .38s; }
+    .hero-text > *:nth-child(3) { animation-delay: .46s; }
+    .hero-text > *:nth-child(4) { animation-delay: .54s; }
+
+    /* Profile glow */
+    .profile-glow { position: absolute; inset: -34px; border-radius: 9999px; background: radial-gradient(circle, var(--glow), transparent 68%); filter: blur(14px); animation: glowPulse 5s ease-in-out infinite; }
+    .avatar-ring { background: conic-gradient(from 0deg, var(--purple), var(--purple-light), var(--purple-dark), var(--purple)); animation: spin 9s linear infinite; }
+
+    /* Glass cards */
+    .glass { background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .link-item { opacity: 0; animation: fadeUp .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .link-card { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+    .link-card:hover { transform: translateY(-4px); border-color: var(--purple); box-shadow: 0 14px 36px var(--glow); }
+    .link-card:active { transform: scale(.97); }
+    .link-card:focus-visible, .copy-btn:focus-visible, .theme-btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    .link-card .icon-box { transition: transform .3s, background .3s, color .3s; background: var(--purple-light); color: var(--purple); }
+    .link-card:hover .icon-box { transform: rotate(-8deg) scale(1.1); background: var(--purple); color: #fff; }
+    .link-card .arrow { transition: transform .3s; color: var(--purple); }
+    .link-card:hover .arrow { transform: translateX(5px); }
+    .copy-btn { transition: transform .2s, background .2s, color .2s; background: var(--purple-light); color: var(--purple); }
+    .copy-btn:hover { background: var(--purple); color: #fff; }
+    .copy-btn:active { transform: scale(.9); }
+
+    /* Toast */
+    #toast { transition: opacity .35s, transform .35s; opacity: 0; transform: translate(-50%, 20px); pointer-events: none; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Page leave transition for external navigation */
+    body.leaving .page { opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .link-item { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen">
+  <!-- Background effects -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
+
+  <!-- Theme toggle (optional) -->
+  <button id="themeToggle" class="theme-btn glass fixed top-4 right-4 z-20 w-11 h-11 rounded-full grid place-items-center transition active:scale-90" aria-label="Tungi rejimni almashtirish">
+    <span id="themeIcon" class="block w-5 h-5" style="color: var(--purple)"></span>
+  </button>
+
+  <main class="page mx-auto w-full max-w-[560px] px-4 sm:px-6 pt-14 pb-10">
+
+    <!-- ================= HERO / PROFILE ================= -->
+    <header class="relative flex flex-col items-center text-center">
+      <div class="avatar-wrap relative">
+        <div class="profile-glow" aria-hidden="true"></div>
+        <div class="avatar-ring relative p-[4px] rounded-full">
+          <!--
+            PROFILE IMAGE: replace src in the JS config (profile.image) with your photo, e.g. "photo.jpg"
+            or a full URL. Square images (400x400+) look best.
+          -->
+          <img id="avatar" alt="Sherzodbekning profil rasmi" width="136" height="136"
+               class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover border-4 border-white bg-white block" />
+        </div>
+      </div>
+
+      <div class="hero-text mt-6 flex flex-col items-center">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight flex items-center gap-2">
+          <span id="name">Sherzodbek</span>
+          <span data-icon="badge" class="inline-block w-6 h-6" style="color: var(--purple)" title="Tasdiqlangan" role="img" aria-label="Tasdiqlangan"></span>
+        </h1>
+        <p id="username" class="mt-1 font-semibold" style="color: var(--purple)">@Ruslonov</p>
+        <p id="bio" class="mt-3 max-w-md leading-relaxed" style="color: var(--muted)"></p>
+
+        <span class="glass mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold" style="color: var(--purple)">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="absolute inline-flex h-full w-full rounded-full" style="background: var(--purple); animation: ping 2s cubic-bezier(0,0,.2,1) infinite"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full" style="background: var(--purple)"></span>
+          </span>
+          <span data-icon="briefcase" class="inline-block w-4 h-4" aria-hidden="true"></span>
+          <span id="status">Ishga tayyorman</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- ================= LINKS ================= -->
+    <nav aria-label="Ijtimoiy tarmoqlar va aloqa havolalari" class="mt-10">
+      <ul id="links" class="flex flex-col gap-3.5"></ul>
+    </nav>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="mt-12 text-center text-sm" style="color: var(--muted)">
+      <p>© <span id="year">2026</span> <span id="footerName">Sherzodbek</span>. Barcha huquqlar himoyalangan.</p>
+      <p class="mt-1 opacity-80">HTML, Tailwind CSS va JavaScript bilan yaratilgan · <span data-icon="heart" class="inline-block w-4 h-4 align-[-2px]" style="color: var(--purple)" role="img" aria-label="yurak"></span> bilan qilingan</p>
+    </footer>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"
+       class="glass fixed bottom-8 left-1/2 z-30 rounded-full px-5 py-3 text-sm font-semibold flex items-center gap-2"
+       style="color: var(--purple)">
+    <span data-icon="badge" class="inline-block w-5 h-5" aria-hidden="true"></span><span id="toastText">Nusxalandi ✓</span>
+  </div>
+
+  <script>
+    /* ==================================================================
+       CONFIG – EDIT EVERYTHING HERE
+       ================================================================== */
+    const CONFIG = {
+      // NAME, USERNAME, PROFILE IMAGE, BIO
+      profile: {
+        name: "Sherzodbek",                                   // <- Name
+        username: "@Ruslonov",                                // <- Username
+        image: "",                                            // <- Profile image path/URL (empty = generated placeholder)
+        bio: "Full-Stack dasturchi va kreativ texnolog. Zamonaviy veb-ilovalar, sun’iy intellekt vositalari va o‘yinlar yarataman.", // <- Bio
+        status: "Ishga tayyorman"                          // <- Status badge text
+      },
+
+      // LINKS – change url / handle / description / icon (icon name from ICONS below)
+      // type: "link" opens the URL, "copy" adds a copy button next to the card
+      links: [
+        { title: "Instagram", desc: "@your.ruslonov",             url: "https://instagram.com/your.ruslonov", icon: "instagram" },
+        { title: "Telegram",  desc: "@ruslonov_sh",               url: "https://t.me/ruslonov_sh",            icon: "telegram" },
+        { title: "YouTube",   desc: "YouTube kanalim",         url: "https://youtube.com/@Sherzodbek10",   icon: "youtube" },
+        { title: "GitHub",    desc: "github.com/SherzodbekRuslonov", url: "https://github.com/SherzodbekRuslonov", icon: "github" },
+        { title: "Portfolio", desc: "Portfoliomni ko‘ring",         url: "https://example.com",                 icon: "globe" },
+        { title: "Rezyume",   desc: "Rezyumemni yuklab oling",         url: "resume.pdf",                          icon: "download", download: true },
+        { title: "Telefon",   desc: "+998 99 696 00 87",          url: "tel:+998996960087",                   icon: "phone",
+          copy: "+998 99 696 00 87" },                           // <- Phone number (text copied)
+        { title: "Gmail",     desc: "ruslonovsherzod7@gmail.com", url: "mailto:ruslonovsherzod7@gmail.com",   icon: "mail",
+          copy: "ruslonovsherzod7@gmail.com" }                   // <- Gmail address (text copied)
+      ]
+    };
+
+    /* ==================================================================
+       APP
+       ================================================================== */
+    /* ==================================================================
+       ICONS – inline SVG (Lucide style). Add your own: ICONS.name = "<path d='...'/>"
+       Colors follow the text color, so they use your palette automatically.
+       ================================================================== */
+    const ICONS = {
+      instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+      telegram: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+      youtube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+      github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+      phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+      arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      badge: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+    };
+    function svg(name, cls = "w-5 h-5") {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true" focusable="false">${ICONS[name] || ""}</svg>`;
+    }
+
+    const $ = (s) => document.querySelector(s);
+    const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // Placeholder avatar (initial on purple) used when no image is set or it fails to load
+    function placeholderAvatar(name) {
+      const letter = (name || "S").trim().charAt(0).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B21B6"/><stop offset="1" stop-color="#3B0764"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><text x="100" y="128" font-size="92" font-weight="700" text-anchor="middle" fill="#F3E8FF" font-family="Arial,sans-serif">${letter}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function renderProfile() {
+      const p = CONFIG.profile;
+      $("#name").textContent = p.name;
+      $("#footerName").textContent = p.name;
+      $("#username").textContent = p.username;
+      $("#bio").textContent = p.bio;
+      $("#status").textContent = p.status;
+      const img = $("#avatar");
+      img.onerror = () => { img.onerror = null; img.src = placeholderAvatar(p.name); };
+      img.src = p.image || placeholderAvatar(p.name);
+      document.title = `${p.name} (${p.username})`;
+    }
+
+    function renderLinks() {
+      const list = $("#links");
+      list.innerHTML = CONFIG.links.map((l, i) => {
+        const external = /^https?:/i.test(l.url);
+        const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : (l.download ? " download" : "");
+        const copyBtn = l.copy
+          ? `<button type="button" class="copy-btn shrink-0 w-14 sm:w-16 rounded-2xl grid place-items-center text-lg" data-copy="${esc(l.copy)}" aria-label="Nusxalash: ${esc(l.title)}">${svg("copy","w-5 h-5")}</button>`
+          : "";
+        return `
+          <li class="link-item" style="animation-delay:${0.7 + i * 0.08}s">
+            <div class="flex gap-2.5">
+              <a href="${esc(l.url)}"${attrs} data-nav="${external ? 1 : 0}"
+                 class="link-card glass flex-1 min-w-0 flex items-center gap-4 rounded-2xl p-3.5 sm:p-4 min-h-[68px]">
+                <span class="icon-box shrink-0 w-12 h-12 rounded-xl grid place-items-center">${svg(l.icon,"w-6 h-6")}</span>
+                <span class="flex-1 min-w-0 text-left">
+                  <span class="block font-bold leading-tight">${esc(l.title)}</span>
+                  <span class="block text-sm truncate" style="color: var(--muted)">${esc(l.desc)}</span>
+                </span>
+                <span class="arrow">${svg("arrow","w-5 h-5")}</span>
+              </a>
+              ${copyBtn}
+            </div>
+          </li>`;
+      }).join("");
+    }
+
+    // Toast
+    let toastTimer;
+    function toast(msg) {
+      $("#toastText").textContent = msg;
+      const t = $("#toast");
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // Copy to clipboard (with fallback for older browsers / non-secure contexts)
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        toast("Nusxalandi ✓");
+      } catch (e) {
+        toast("Nusxalab bo‘lmadi – qo‘lda nusxalang");
+      }
+    }
+
+    // Floating particles (subtle)
+    function renderParticles(count = 14) {
+      const wrap = $("#particles");
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("span");
+        s.className = "particle";
+        const size = 3 + Math.random() * 6;
+        s.style.cssText = `left:${Math.random() * 100}%;top:${100 + Math.random() * 20}%;width:${size}px;height:${size}px;animation-duration:${18 + Math.random() * 22}s;animation-delay:${-Math.random() * 30}s`;
+        wrap.appendChild(s);
+      }
+    }
+
+    // Theme (light by default; remembered when storage is available)
+    function setTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      $("#themeIcon").innerHTML = svg(dark ? "sun" : "moon", "w-5 h-5");
+      $("#themeToggle").setAttribute("aria-pressed", String(dark));
+      $("meta[name=theme-color]").setAttribute("content", dark ? "#12081F" : "#5B21B6");
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function init() {
+      document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = svg(el.dataset.icon, "w-full h-full"); });
+      renderProfile();
+      renderLinks();
+      renderParticles();
+      $("#year").textContent = new Date().getFullYear();
+
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      setTheme(saved === "dark");
+      $("#themeToggle").addEventListener("click", () => setTheme(!document.documentElement.classList.contains("dark")));
+
+      // Event delegation: copy buttons + smooth page-leave on external links
+      document.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest("[data-copy]");
+        if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
+
+        const a = e.target.closest("a[data-nav='1']");
+        if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+          document.body.classList.add("leaving");
+          setTimeout(() => document.body.classList.remove("leaving"), 700);
+        }
+      });
+      // Restore the page when coming back via browser history
+      window.addEventListener("pageshow", () => document.body.classList.remove("leaving"));
+    }
+
+    init();
+  </script>
+</body>
+</html>
